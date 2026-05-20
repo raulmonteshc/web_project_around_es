@@ -25,6 +25,21 @@ const initialCards = [
   }
 ];
 
+const editProfileButton = document.querySelector(".profile__edit-button");
+const editProfilePopup = document.querySelector("#edit-popup");
+const editProfileCloseButton = editProfilePopup.querySelector(".popup__close");
+
+function openEditProfilePopup() {
+  editProfilePopup.classList.add("popup_is-opened");
+}
+
+function closeEditProfilePopup() {
+  editProfilePopup.classList.remove("popup_is-opened");
+}
+
+editProfileButton.addEventListener("click", openEditProfilePopup);
+editProfileCloseButton.addEventListener("click", closeEditProfilePopup);
+
 initialCards.forEach(function (card) {
   console.log(card.name);
 });
