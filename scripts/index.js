@@ -29,6 +29,12 @@ const editProfileButton = document.querySelector(".profile__edit-button");
 const editProfilePopup = document.querySelector("#edit-popup");
 const editProfileCloseButton = editProfilePopup.querySelector(".popup__close");
 
+const profileTitle = document.querySelector(".profile__title");
+const profileDescription = document.querySelector(".profile__description");
+
+const profileNameInput = editProfilePopup.querySelector(".popup__input_type_name");
+const profileDescriptionInput = editProfilePopup.querySelector(".popup__input_type_description");
+
 function openEditProfilePopup() {
   editProfilePopup.classList.add("popup_is-opened");
 }
@@ -37,7 +43,17 @@ function closeEditProfilePopup() {
   editProfilePopup.classList.remove("popup_is-opened");
 }
 
-editProfileButton.addEventListener("click", openEditProfilePopup);
+function fillProfileForm() {
+  profileNameInput.value = profileTitle.textContent;
+  profileDescriptionInput.value = profileDescription.textContent;
+}
+
+function handleOpenEditModal() {
+  fillProfileForm();
+  openEditProfilePopup();
+}
+
+editProfileButton.addEventListener("click", handleOpenEditModal);
 editProfileCloseButton.addEventListener("click", closeEditProfilePopup);
 
 initialCards.forEach(function (card) {
