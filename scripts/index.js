@@ -28,6 +28,7 @@ const initialCards = [
 const editProfileButton = document.querySelector(".profile__edit-button");
 const editProfilePopup = document.querySelector("#edit-popup");
 const editProfileCloseButton = editProfilePopup.querySelector(".popup__close");
+const editProfileForm = document.querySelector("#edit-profile-form");
 
 const profileTitle = document.querySelector(".profile__title");
 const profileDescription = document.querySelector(".profile__description");
@@ -53,8 +54,18 @@ function handleOpenEditModal() {
   openEditProfilePopup();
 }
 
+function handleProfileFormSubmit(evt) {
+  evt.preventDefault();
+
+  profileTitle.textContent = profileNameInput.value;
+  profileDescription.textContent = profileDescriptionInput.value;
+
+  closeEditProfilePopup();
+}
+
 editProfileButton.addEventListener("click", handleOpenEditModal);
 editProfileCloseButton.addEventListener("click", closeEditProfilePopup);
+editProfileForm.addEventListener("submit", handleProfileFormSubmit);
 
 initialCards.forEach(function (card) {
   console.log(card.name);
