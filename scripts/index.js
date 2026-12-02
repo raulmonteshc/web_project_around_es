@@ -49,6 +49,11 @@ const newCardForm = document.querySelector("#new-card-form");
 const cardNameInput = newCardPopup.querySelector(".popup__input_type_card-name");
 const cardLinkInput = newCardPopup.querySelector(".popup__input_type_url");
 
+const imagePopup = document.querySelector("#image-popup");
+const imagePopupImage = imagePopup.querySelector(".popup__image");
+const imagePopupCaption = imagePopup.querySelector(".popup__caption");
+const imagePopupCloseButton = imagePopup.querySelector(".popup__close");
+
 function openModal(modal) {
   modal.classList.add("popup_is-opened");
 }
@@ -92,6 +97,17 @@ function handleLikeButtonClick(evt) {
   evt.target.classList.toggle("card__like-button_is-active");
 }
 
+function handleDeleteButtonClick(evt) {
+  evt.target.closest(".card").remove();
+}
+
+function handleImageClick(name, link) {
+  imagePopupImage.src = link;
+  imagePopupImage.alt = name;
+  imagePopupCaption.textContent = name;
+  openModal(imagePopup);
+}
+
 function getCardElement({
   name = "Sin título",
   link = "./images/placeholder.jpg",
@@ -101,12 +117,15 @@ function getCardElement({
   const cardTitle = cardElement.querySelector(".card__title");
   const cardImage = cardElement.querySelector(".card__image");
   const likeButton = cardElement.querySelector(".card__like-button");
+  const deleteButton = cardElement.querySelector(".card__delete-button");
 
   cardTitle.textContent = name;
   cardImage.src = link;
   cardImage.alt = name;
 
   likeButton.addEventListener("click", handleLikeButtonClick);
+  deleteButton.addEventListener("click", handleDeleteButtonClick);
+  cardImage.addEventListener("click", () => handleImageClick(name, link));
 
   return cardElement;
 }
@@ -123,6 +142,8 @@ editProfileForm.addEventListener("submit", handleProfileFormSubmit);
 newCardButton.addEventListener("click", () => openModal(newCardPopup));
 newCardCloseButton.addEventListener("click", () => closeModal(newCardPopup));
 newCardForm.addEventListener("submit", handleCardFormSubmit);
+
+imagePopupCloseButton.addEventListener("click", () => closeModal(imagePopup));
 
 initialCards.forEach(function (card) {
   renderCard(card.name, card.link, cardsList);
