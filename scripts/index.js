@@ -67,15 +67,18 @@ function handleProfileFormSubmit(evt) {
   closeEditProfilePopup();
 }
 
-function getCardElement(data) {
+function getCardElement({
+  name = "Sin título",
+  link = "./images/placeholder.jpg",
+} = {}) {
   const cardElement = cardTemplate.cloneNode(true);
 
   const cardTitle = cardElement.querySelector(".card__title");
   const cardImage = cardElement.querySelector(".card__image");
 
-  cardTitle.textContent = data.name;
-  cardImage.src = data.link;
-  cardImage.alt = data.name;
+  cardTitle.textContent = name;
+  cardImage.src = link;
+  cardImage.alt = name;
 
   return cardElement;
 }
