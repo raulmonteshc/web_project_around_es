@@ -29,6 +29,8 @@ const cardTemplate = document
   .querySelector("#card-template")
   .content.querySelector(".card");
 
+const cardsList = document.querySelector(".cards__list");
+
 const editProfileButton = document.querySelector(".profile__edit-button");
 const editProfilePopup = document.querySelector("#edit-popup");
 const editProfileCloseButton = editProfilePopup.querySelector(".popup__close");
@@ -81,6 +83,11 @@ function getCardElement({
   cardImage.alt = name;
 
   return cardElement;
+}
+
+function renderCard(name, link, container) {
+  const cardElement = getCardElement({ name, link });
+  container.prepend(cardElement);
 }
 
 editProfileButton.addEventListener("click", handleOpenEditModal);
