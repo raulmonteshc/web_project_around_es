@@ -95,5 +95,5 @@ editProfileCloseButton.addEventListener("click", closeEditProfilePopup);
 editProfileForm.addEventListener("submit", handleProfileFormSubmit);
 
 initialCards.forEach(function (card) {
-  console.log(card.name);
+  renderCard(card.name, card.link, cardsList);
 });
