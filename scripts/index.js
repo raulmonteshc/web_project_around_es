@@ -45,6 +45,9 @@ const profileDescriptionInput = editProfilePopup.querySelector(".popup__input_ty
 const newCardButton = document.querySelector(".profile__add-button");
 const newCardPopup = document.querySelector("#new-card-popup");
 const newCardCloseButton = newCardPopup.querySelector(".popup__close");
+const newCardForm = document.querySelector("#new-card-form");
+const cardNameInput = newCardPopup.querySelector(".popup__input_type_card-name");
+const cardLinkInput = newCardPopup.querySelector(".popup__input_type_url");
 
 function openModal(modal) {
   modal.classList.add("popup_is-opened");
@@ -73,6 +76,18 @@ function handleProfileFormSubmit(evt) {
   closeModal(editProfilePopup);
 }
 
+function handleCardFormSubmit(evt) {
+  evt.preventDefault();
+
+  const name = cardNameInput.value;
+  const link = cardLinkInput.value;
+
+  renderCard(name, link, cardsList);
+
+  newCardForm.reset();
+  closeModal(newCardPopup);
+}
+
 function getCardElement({
   name = "Sin título",
   link = "./images/placeholder.jpg",
@@ -95,11 +110,12 @@ function renderCard(name, link, container) {
 }
 
 editProfileButton.addEventListener("click", handleOpenEditModal);
-editProfileCloseButton.addEventListener("click", () => closeModal(editProfilePopup)); 
+editProfileCloseButton.addEventListener("click", () => closeModal(editProfilePopup));
 editProfileForm.addEventListener("submit", handleProfileFormSubmit);
 
 newCardButton.addEventListener("click", () => openModal(newCardPopup));
 newCardCloseButton.addEventListener("click", () => closeModal(newCardPopup));
+newCardForm.addEventListener("submit", handleCardFormSubmit);
 
 initialCards.forEach(function (card) {
   renderCard(card.name, card.link, cardsList);
